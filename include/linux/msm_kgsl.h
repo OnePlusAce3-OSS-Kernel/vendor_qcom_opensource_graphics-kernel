@@ -82,4 +82,3 @@ int kgsl_add_rcu_notifier(struct notifier_block *nb);
 int kgsl_del_rcu_notifier(struct notifier_block *nb);
 
 #endif /* _MSM_KGSL_H */
-
