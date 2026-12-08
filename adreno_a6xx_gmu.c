@@ -4,7 +4,7 @@
  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
-#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
+#include "include/aston-compat/dt-bindings/regulator/qcom,rpmh-regulator-levels.h"
 #include <linux/clk.h>
 #include <linux/component.h>
 #include <linux/delay.h>
@@ -14,15 +14,15 @@
 #include <linux/io.h>
 #include <linux/kobject.h>
 #include <linux/of_platform.h>
-#include <linux/qcom-iommu-util.h>
+#include "include/aston-compat/linux/qcom-iommu-util.h"
 #include <linux/regulator/consumer.h>
 #include <linux/slab.h>
 #include <linux/soc/qcom/llcc-qcom.h>
 #include <linux/sysfs.h>
-#include <linux/mailbox/qmp.h>
+#include "include/aston-compat/linux/mailbox/qmp.h"
 #include <linux/version.h>
 #include <soc/qcom/cmd-db.h>
-#include <soc/qcom/boot_stats.h>
+#include "include/aston-compat/soc/qcom/boot_stats.h"
 
 #include "adreno.h"
 #include "adreno_a6xx.h"
@@ -2764,7 +2764,7 @@ static int a6xx_gmu_iommu_init(struct a6xx_gmu_device *gmu)
 {
 	int ret;
 
-	gmu->domain = iommu_domain_alloc(&platform_bus_type);
+	gmu->domain = iommu_paging_domain_alloc(&gmu->pdev->dev);
 	if (gmu->domain == NULL) {
 		dev_err(&gmu->pdev->dev, "Unable to allocate GMU IOMMU domain\n");
 		return -ENODEV;
@@ -3679,10 +3679,9 @@ static int a6xx_gmu_probe_dev(struct platform_device *pdev)
 	return component_add(&pdev->dev, &a6xx_gmu_component_ops);
 }
 
-static int a6xx_gmu_remove_dev(struct platform_device *pdev)
+static void a6xx_gmu_remove_dev(struct platform_device *pdev)
 {
 	component_del(&pdev->dev, &a6xx_gmu_component_ops);
-	return 0;
 }
 
 static const struct of_device_id a6xx_gmu_match_table[] = {
