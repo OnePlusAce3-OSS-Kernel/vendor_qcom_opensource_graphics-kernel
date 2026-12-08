@@ -4,7 +4,7 @@
  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
-#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
+#include "include/aston-compat/dt-bindings/regulator/qcom,rpmh-regulator-levels.h"
 #include <linux/clk.h>
 #include <linux/component.h>
 #include <linux/delay.h>
@@ -14,12 +14,12 @@
 #include <linux/io.h>
 #include <linux/kobject.h>
 #include <linux/of_platform.h>
-#include <linux/qcom-iommu-util.h>
+#include "include/aston-compat/linux/qcom-iommu-util.h"
 #include <linux/regulator/consumer.h>
 #include <linux/slab.h>
 #include <linux/soc/qcom/llcc-qcom.h>
 #include <linux/sysfs.h>
-#include <linux/mailbox/qmp.h>
+#include "include/aston-compat/linux/mailbox/qmp.h"
 #include <linux/version.h>
 #include <soc/qcom/cmd-db.h>
 
@@ -2345,8 +2345,9 @@ static int gen7_gmu_iommu_init(struct gen7_gmu_device *gmu)
 {
 	int ret;
 
-	gmu->domain = iommu_domain_alloc(&platform_bus_type);
-	if (gmu->domain == NULL) {
+	gmu->domain = iommu_paging_domain_alloc(&gmu->pdev->dev);
+	if (IS_ERR_OR_NULL(gmu->domain)) {
+		gmu->domain = NULL;
 		dev_err(&gmu->pdev->dev, "Unable to allocate GMU IOMMU domain\n");
 		return -ENODEV;
 	}
@@ -3243,10 +3244,9 @@ static int gen7_gmu_probe_dev(struct platform_device *pdev)
 	return component_add(&pdev->dev, &gen7_gmu_component_ops);
 }
 
-static int gen7_gmu_remove_dev(struct platform_device *pdev)
+static void gen7_gmu_remove_dev(struct platform_device *pdev)
 {
 	component_del(&pdev->dev, &gen7_gmu_component_ops);
-	return 0;
 }
 
 static const struct of_device_id gen7_gmu_match_table[] = {
