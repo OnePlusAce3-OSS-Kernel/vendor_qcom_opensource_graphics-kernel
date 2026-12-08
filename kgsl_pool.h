@@ -90,4 +90,3 @@ void kgsl_exit_page_pools(void);
 
 #endif
 #endif /* __KGSL_POOL_H */
-
