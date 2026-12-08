@@ -11,7 +11,7 @@
 #include <linux/of_device.h>
 #include <linux/regulator/consumer.h>
 #include <linux/soc/qcom/llcc-qcom.h>
-#include <soc/qcom/of_common.h>
+#include "include/aston-compat/soc/qcom/of_common.h"
 
 #include "adreno.h"
 #include "adreno_gen7.h"
@@ -1776,6 +1776,14 @@ static int gen7_setproperty(struct kgsl_device_private *dev_priv,
 
 	mutex_lock(&device->mutex);
 
+	{
+		static int s_pwrprop_log;
+		if (s_pwrprop_log < 24) {
+			s_pwrprop_log++;
+			dev_info(device->dev, "gen7_setproperty(KGSL_PROP_PWRCTRL)[%d]: pid=%d comm=%s enable=%u\n",
+				 s_pwrprop_log, current->pid, current->comm, enable);
+		}
+	}
 	if (enable) {
 		clear_bit(GMU_DISABLE_SLUMBER, &device->gmu_core.flags);
 

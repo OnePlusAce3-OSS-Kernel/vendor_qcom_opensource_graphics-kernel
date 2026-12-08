@@ -586,7 +586,7 @@ done:
 
 #if IS_ENABLED(CONFIG_QCOM_SECURE_BUFFER)
 
-#include <soc/qcom/secure_buffer.h>
+#include "include/aston-compat/soc/qcom/secure_buffer.h"
 
 int kgsl_lock_sgt(struct sg_table *sgt, u64 size)
 {
@@ -784,7 +784,7 @@ void kgsl_memdesc_init(struct kgsl_device *device,
 	if (!kgsl_mmu_has_feature(device, KGSL_MMU_IO_COHERENT)) {
 		flags &= ~((uint64_t) KGSL_MEMFLAGS_IOCOHERENT);
 
-		WARN_ONCE(IS_ENABLED(CONFIG_QCOM_KGSL_IOCOHERENCY_DEFAULT),
+		WARN_ONCE(kgsl_aston_enable_iocoherency && IS_ENABLED(CONFIG_QCOM_KGSL_IOCOHERENCY_DEFAULT),
 			"I/O coherency is not supported on this target\n");
 	} else if (IS_ENABLED(CONFIG_QCOM_KGSL_IOCOHERENCY_DEFAULT))
 		flags |= KGSL_MEMFLAGS_IOCOHERENT;
