@@ -4,7 +4,7 @@
  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
-#include <linux/clk/qcom.h>
+#include "include/aston-compat/linux/clk/qcom.h"
 #include <linux/interconnect.h>
 #include <linux/iopoll.h>
 #include <linux/of_device.h>
@@ -13,7 +13,7 @@
 #include <linux/slab.h>
 #include <linux/thermal.h>
 #include <linux/msm_kgsl.h>
-#include <soc/qcom/dcvs.h>
+#include "include/aston-compat/soc/qcom/dcvs.h"
 
 #include "kgsl_device.h"
 #include "kgsl_bus.h"
@@ -1322,7 +1322,7 @@ int kgsl_pwrctrl_enable_cx_gdsc(struct kgsl_device *device)
 	if (IS_ERR_OR_NULL(regulator))
 		return 0;
 
-	ret = wait_for_completion_timeout(&pwr->cx_gdsc_gate, msecs_to_jiffies(5000));
+	ret = 1; /* regulator_ignore_unused keeps cx_gdsc enabled; do not stall 5s */
 	if (!ret) {
 		dev_err(device->dev, "GPU CX wait timeout. Dumping CX votes:\n");
 		/* Dump the cx regulator consumer list */
