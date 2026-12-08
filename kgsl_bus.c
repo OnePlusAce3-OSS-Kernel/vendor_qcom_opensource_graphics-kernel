@@ -6,7 +6,7 @@
 
 #include <linux/interconnect.h>
 #include <linux/of.h>
-#include <soc/qcom/of_common.h>
+#include "include/aston-compat/soc/qcom/of_common.h"
 
 #include "kgsl_bus.h"
 #include "kgsl_device.h"
