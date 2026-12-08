@@ -7,7 +7,7 @@
 #ifndef _ADRENO_HWSCHED_H_
 #define _ADRENO_HWSCHED_H_
 
-#include <linux/soc/qcom/msm_hw_fence.h>
+#include "include/aston-compat/linux/soc/qcom/msm_hw_fence.h"
 
 #include "kgsl_sync.h"
 
