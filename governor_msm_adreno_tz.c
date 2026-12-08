@@ -13,11 +13,11 @@
 #include <linux/io.h>
 #include <linux/ftrace.h>
 #include <linux/mm.h>
-#include <linux/qcom_scm.h>
+#include "include/aston-compat/linux/qcom_scm.h"
 #include <asm/cacheflush.h>
-#include <linux/qtee_shmbridge.h>
+#include "include/aston-compat/linux/qtee_shmbridge.h"
 
-#include "governor.h"
+#include "include/aston-compat/devfreq/governor.h"
 #include "msm_adreno_devfreq.h"
 
 static DEFINE_SPINLOCK(tz_lock);
