@@ -6,7 +6,7 @@
 
 #include <linux/iommu.h>
 #include <linux/sched/clock.h>
-#include <soc/qcom/msm_performance.h>
+#include "include/aston-compat/soc/qcom/msm_performance.h"
 
 #include "adreno.h"
 #include "adreno_a6xx.h"
