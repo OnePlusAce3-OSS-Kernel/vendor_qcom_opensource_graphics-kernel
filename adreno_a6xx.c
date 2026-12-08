@@ -4,7 +4,7 @@
  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
-#include <linux/clk/qcom.h>
+#include "include/aston-compat/linux/clk/qcom.h"
 #include <linux/clk-provider.h>
 #include <linux/io.h>
 #include <linux/of.h>
@@ -12,7 +12,7 @@
 #include <linux/of_device.h>
 #include <linux/regulator/consumer.h>
 #include <linux/soc/qcom/llcc-qcom.h>
-#include <soc/qcom/of_common.h>
+#include "include/aston-compat/soc/qcom/of_common.h"
 
 #include "adreno.h"
 #include "adreno_a6xx.h"
