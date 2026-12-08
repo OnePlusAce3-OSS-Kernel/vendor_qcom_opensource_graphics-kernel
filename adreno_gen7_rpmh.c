@@ -6,7 +6,7 @@
 
 #include <linux/types.h>
 #include <soc/qcom/cmd-db.h>
-#include <soc/qcom/tcs.h>
+#include "include/aston-compat/soc/qcom/tcs.h"
 
 #include "adreno.h"
 #include "adreno_gen7.h"
