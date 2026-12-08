@@ -6,7 +6,7 @@
 #include <linux/interconnect.h>
 #include <linux/sched/clock.h>
 #include <linux/slab.h>
-#include <soc/qcom/dcvs.h>
+#include "include/aston-compat/soc/qcom/dcvs.h"
 
 #include "a3xx_reg.h"
 #include "a5xx_reg.h"
