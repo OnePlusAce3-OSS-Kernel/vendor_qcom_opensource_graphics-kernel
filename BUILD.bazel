@@ -184,7 +184,7 @@ ddk_module(
         "-DCONFIG_QCOM_KGSL_IOCOHERENCY_DEFAULT=1",
         "-DCONFIG_QCOM_ADRENO_DEFAULT_GOVERNOR=\"performance\"",
         "-include",
-        "include/aston-compat/linux/aston_compat_618.h",
+        "linux/aston_compat_618.h",
     ],
     kernel_build = "//common:kernel_aarch64",
     out = "msm_kgsl.ko",
